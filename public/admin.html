@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Campus Lost and Found Portal – report, search and claim lost items on campus.">
+<title>Admin · Campus Lost & Found</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">🎒 Campus Lost &amp; Found</a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+<main class="container">
+  <h1>Admin dashboard</h1>
+  <div id="stats" class="stats"></div>
+  <div class="charts">
+    <div class="card"><canvas id="c-status" aria-label="Items by status chart" role="img"></canvas></div>
+    <div class="card"><canvas id="c-cat" aria-label="Items by category chart" role="img"></canvas></div>
+    <div class="card"><canvas id="c-day" aria-label="Reports per day chart" role="img"></canvas></div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="items" aria-selected="true">Listings</button>
+    <button role="tab" data-tab="claims" aria-selected="false">Claims</button>
+    <button role="tab" data-tab="users" aria-selected="false">Users</button>
+  </div>
+  <div id="view" aria-live="polite"></div>
+</main>
+<footer>Campus Lost &amp; Found Portal · Sai University</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>

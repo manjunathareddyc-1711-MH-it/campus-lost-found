@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Campus Lost and Found Portal – report, search and claim lost items on campus.">
+<title>Report · Campus Lost & Found</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">🎒 Campus Lost &amp; Found</a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+<main class="container" style="max-width:760px">
+  <h1 id="page-title">Report an item</h1>
+  <div id="alert" class="alert error" role="alert" hidden></div>
+  <div id="dupes" aria-live="polite"></div>
+  <form id="report-form" class="card" novalidate enctype="multipart/form-data">
+    <div class="field"><span class="sr-only">Type</span>
+      <div class="radio-row">
+        <label><input type="radio" name="type" value="lost" checked><span>🔍 I lost something</span></label>
+        <label><input type="radio" name="type" value="found"><span>📦 I found something</span></label>
+      </div></div>
+    <div class="field"><label for="title">Item name</label><input id="title" name="title" required minlength="3" maxlength="80" placeholder="e.g. Black HP laptop bag"><div class="err" data-err="title"></div></div>
+    <div class="grid-2">
+      <div class="field"><label for="category">Category</label><select id="category" name="category" required></select><div class="err" data-err="category"></div></div>
+      <div class="field"><label for="date">Date lost / found</label><input id="date" name="date" type="date" required><div class="err" data-err="date"></div></div>
+      <div class="field"><label for="location">Location</label><input id="location" name="location" required minlength="2" maxlength="100" placeholder="e.g. Bench outside canteen"><div class="err" data-err="location"></div></div>
+      <div class="field"><label for="building">Campus building</label><select id="building" name="building"></select><div class="err" data-err="building"></div></div>
+    </div>
+    <div class="field"><label for="description">Description</label><textarea id="description" name="description" required minlength="10" maxlength="1000" placeholder="Colour, brand, marks, contents…"></textarea><div class="err" data-err="description"></div></div>
+    <div class="field"><label for="image">Photo (optional, JPG/PNG/WEBP, max 2 MB)</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"><div id="preview" style="margin-top:.5rem"></div></div>
+    <button id="submit-btn" class="btn" type="submit">Submit report</button>
+  </form>
+</main>
+<footer>Campus Lost &amp; Found Portal · Sai University</footer>
+<script type="module" src="/js/report.js"></script>
+</body>
+</html>

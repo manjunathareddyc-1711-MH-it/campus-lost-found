@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Campus Lost and Found Portal – report, search and claim lost items on campus.">
+<title>Browse · Campus Lost & Found</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">🎒 Campus Lost &amp; Found</a>
+  <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+<section class="hero"><div class="container">
+  <h1>Lost something? Found something?</h1>
+  <p>Search recent reports from across campus or post your own in under a minute.</p>
+  <div class="cta"><a class="btn light" href="/report.html?type=lost">I lost an item</a><a class="btn light" href="/report.html?type=found">I found an item</a></div>
+</div></section>
+<main class="container pull-up">
+  <form id="filters" class="card filters" role="search" aria-label="Search listings">
+    <div class="wide"><label for="q">Keyword</label><input id="q" name="q" type="search" maxlength="100" placeholder="e.g. keys, laptop, ID card"></div>
+    <div><label for="type">Type</label><select id="type" name="type"><option value="">Lost &amp; found</option><option value="lost">Lost</option><option value="found">Found</option></select></div>
+    <div><label for="category">Category</label><select id="category" name="category"></select></div>
+    <div><label for="building">Building</label><select id="building" name="building"></select></div>
+    <div><label for="location">Location</label><input id="location" name="location" maxlength="100" placeholder="e.g. canteen"></div>
+    <div><label for="status">Status</label><select id="status" name="status"><option value="open">Open</option><option value="claimed">Claimed</option><option value="resolved">Resolved</option><option value="all">All</option></select></div>
+    <div><label for="sort">Sort by</label><select id="sort" name="sort"><option value="newest">Newest reported</option><option value="oldest">Oldest reported</option><option value="date_desc">Date lost/found ↓</option><option value="date_asc">Date lost/found ↑</option></select></div>
+    <div><button class="btn ghost" type="reset">Clear</button></div>
+  </form>
+  <p id="count" class="muted" role="status" style="margin:1rem 0 .6rem"></p>
+  <section id="results" class="grid" aria-live="polite"></section>
+  <div id="pager" class="pager"></div>
+</main>
+<footer>Campus Lost &amp; Found Portal · Sai University</footer>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>
